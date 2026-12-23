@@ -15,8 +15,10 @@ Pod::Spec.new do |s|
   s.source = { :git => package["repository"]["url"], :tag => "v#{s.version}" }
   s.source_files = "ios/**/*.{h,m,swift}"
 
-  s.swift_version = "4.2"
+  # So another pod can import it, for `makePlayerAsset`.
+  s.pod_target_xcconfig = { "DEFINES_MODULE" => "YES" }
+
+  s.swift_version = "5.0"
 
   s.dependency "React-Core"
-  s.dependency "SwiftAudioEx", "1.1.0"
 end
